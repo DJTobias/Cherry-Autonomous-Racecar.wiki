@@ -1,1 +1,14 @@
-Test
+Q: Is the USB speaker necessary? I'm guessing it's for the horn.  
+
+A: The speaker allows me to hear feedback if my car is recording for the data set.  Otherwise I press the button for recording and I have no idea if it is recording or not.  You could use a LED to indicate if the recording is on. I have a text to speech node that handles all sounds.  It is a cheap way for indication since multiple LED's would start to clutter up the CAR 
+***
+Q: You missed the part for the LED's. Do you use this for giving turn signals?  
+
+A: The LED's for turning are just for show.  They will activate if the steering servo PWM value is less than 1500us or greater than 1500us (left,right) Since the neural net was outputting thirty commands for steering per second.  I wanted to see what it was thinking in a visual way.  And the front headlights were activated by the RF receiver connect to a transistor.  This allowed me to check if my RF receiver worked at different ranges without having to hit the kill switch button 
+***
+Q: Why there is two install RealSense kernel script instead you just can do it directly to SSD ? I'm thinking you don't really need the eMMC for the Tegra boot.
+
+A: Linux4Tegra does not come with Video4Linux support.  installRealSenseR200 which is done on the Tegra eMMC is primarily to produce the custom kernel and modules necessary to run the RealSense.  In reality you COULD skip this step and install this on the SSD.  But there is some background knowledge you need to know.  How I am running my TX1 is by having a base OS on the board but I edit the filesystem location in the boot/extlinux/extlinux.conf to look at the SSD for the filesystem.  Because of this setup the required custom kernel must be on the eMMC.  Effectively it is loading up the kernel from the eMMC and at the last second I have told the TX1 "oh by the way the root filesystem is at this location on the SSD".  And this leads to why I said you can skip this step.  If you are comfortable with linux you can skip installing the Realsense on the eMMC and instead install it directly to the SSD but move the custom kernal, specifically the image and zimage to the boot directory on the eMMC.  Instead I have went with the least complicated way by installing the kernel twice on both the eMMC and SSD.  There are some other small adjustments that must be made so that the Tegra doesn't suspend the USB power.  Again if you take the time to read the scripts you can make the changes necessary if you are already using the SSD. But I have opted for a less painful install process.  As for installRealSenseR200ROS this step requires you to have already made the custom kernel and running it. Then it creates the ROS package for the realsense.
+
+TL;DR if you spend the time to look at the scripts you can see there is simplifications which can be done, I assume the user hasn't and just want to get it up and running.  I also assume you have an SSD with plenty of space and have to space to recompile the kernel on it.
+***
